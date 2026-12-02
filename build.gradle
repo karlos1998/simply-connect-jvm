@@ -10,7 +10,7 @@ group = jitPackBuild
     : "ovh.simplyconnect"
 version = jitPackBuild
     ? System.getenv("VERSION")
-    : providers.gradleProperty("version").getOrElse("0.1.0-SNAPSHOT")
+    : providers.gradleProperty("version").getOrElse("0.2.0-SNAPSHOT")
 
 ext {
     jacksonVersion = "2.22.3"

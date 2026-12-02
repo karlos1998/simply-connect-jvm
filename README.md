@@ -41,7 +41,7 @@ dependencyResolutionManagement {
 Then install the starter from the public repository — no GitHub token is required:
 
 ```gradle
-implementation("com.github.karlos1998.simply-connect-jvm:simply-connect-spring-boot-starter:v0.1.0")
+implementation("com.github.karlos1998.simply-connect-jvm:simply-connect-spring-boot-starter:v0.2.0")
 ```
 
 ```yaml
@@ -55,7 +55,7 @@ The starter provides a `SimplyConnectClient` bean. See [the developer panel guid
 For applications without Spring Boot, install the core module instead:
 
 ```gradle
-implementation("com.github.karlos1998.simply-connect-jvm:simply-connect-java:v0.1.0")
+implementation("com.github.karlos1998.simply-connect-jvm:simply-connect-java:v0.2.0")
 ```
 
 Every release is also published to GitHub Packages under the `ovh.simplyconnect` group for teams that already authenticate Maven against GitHub.

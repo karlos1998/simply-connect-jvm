@@ -216,8 +216,11 @@ public final class SimplyConnectClient {
             throw new IllegalArgumentException("baseUrl must use http or https");
         }
         value = value.replaceAll("/+$", "");
-        if (!value.endsWith("/api/v1/external")) {
-            value += "/api/v1/external";
+        if (value.endsWith("/api/v1/external")) {
+            value = value.substring(0, value.length() - "/api/v1/external".length());
+        }
+        if (!value.endsWith("/api/external/v1")) {
+            value += "/api/external/v1";
         }
         return URI.create(value + "/");
     }

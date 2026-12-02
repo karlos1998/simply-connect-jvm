@@ -35,7 +35,7 @@ class SimplyConnectClientTests {
     @Test
     void listsEndpointsWithApiKey() {
         AtomicReference<String> apiKey = new AtomicReference<>();
-        server.createContext("/api/v1/external/endpoints", exchange -> {
+        server.createContext("/api/external/v1/endpoints", exchange -> {
             apiKey.set(exchange.getRequestHeaders().getFirst("X-API-Key"));
             respond(exchange, 200, """
                     [{"id":"01994f44-755a-7d10-bb59-597ac6123d50","name":"Support","phoneNumber":"+48500100200","enabled":true}]
@@ -54,7 +54,7 @@ class SimplyConnectClientTests {
     void sendsIdempotentSmsWithoutAutomaticRetry() {
         UUID endpointId = UUID.fromString("01994f44-755a-7d10-bb59-597ac6123d50");
         AtomicReference<String> idempotencyKey = new AtomicReference<>();
-        server.createContext("/api/v1/external/messages", exchange -> {
+        server.createContext("/api/external/v1/messages", exchange -> {
             idempotencyKey.set(exchange.getRequestHeaders().getFirst("Idempotency-Key"));
             respond(exchange, 202, """
                     {"messageId":"01994f44-755a-7d10-bb59-597ac6123d5f","dispatchId":"01994f44-755a-7d10-bb59-597ac6123d60","commandId":"01994f44-755a-7d10-bb59-597ac6123d61","status":"QUEUED"}
@@ -70,7 +70,7 @@ class SimplyConnectClientTests {
     @Test
     void buildsEncodedMessageFilters() {
         AtomicReference<String> query = new AtomicReference<>();
-        server.createContext("/api/v1/external/messages", exchange -> {
+        server.createContext("/api/external/v1/messages", exchange -> {
             query.set(exchange.getRequestURI().getRawQuery());
             respond(exchange, 200, """
                     {"items":[],"page":0,"size":25,"totalElements":0,"totalPages":0}
@@ -84,7 +84,7 @@ class SimplyConnectClientTests {
 
     @Test
     void exposesProblemDetailsAndCorrelationId() {
-        server.createContext("/api/v1/external/endpoints", exchange -> {
+        server.createContext("/api/external/v1/endpoints", exchange -> {
             exchange.getResponseHeaders().add("X-Correlation-Id", "corr-123");
             respond(exchange, 401, "{\"title\":\"Unauthorized\",\"detail\":\"API key is invalid\"}");
         });
