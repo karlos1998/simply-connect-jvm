@@ -78,7 +78,7 @@ final class PanelHtml {
                     .append(options(smsEndpoints.value(), properties.getDefaultSmsEndpointId()))
                     .append("</select></label><label>Numer odbiorcy<input name=\"to\" placeholder=\"+48500100200\" maxlength=\"32\" required></label>")
                     .append("<label class=\"wide\">Treść<textarea name=\"body\" rows=\"4\" maxlength=\"5000\" required>Test Simply Connect z aplikacji developerskiej.</textarea></label>")
-                    .append("<div class=\"wide form-action\"><small>Operacja używa publicznego POST /api/v1/external/messages.</small><button type=\"submit\">Dodaj SMS do kolejki</button></div></form>");
+                    .append("<div class=\"wide form-action\"><small>Operacja używa publicznego POST /api/external/v1/messages.</small><button type=\"submit\">Dodaj SMS do kolejki</button></div></form>");
         } else {
             body.append(unavailable(smsEndpoints.error(), "Klucz potrzebuje scope’u SMS_SEND oraz dostępu do co najmniej jednego endpointu SMS."));
         }

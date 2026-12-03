@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @Profile("demo")
-@RequestMapping("/mock/api/v1/external")
+@RequestMapping("/mock/api/external/v1")
 final class MockSimplyConnectApi {
     private static final UUID SMS_ENDPOINT = UUID.fromString("01994f44-755a-7d10-bb59-597ac6123d50");
     private static final UUID VOICE_ENDPOINT = UUID.fromString("01994f44-755a-7d10-bb59-597ac6123d70");

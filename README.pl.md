@@ -21,7 +21,7 @@ dependencyResolutionManagement {
 Następnie dodaj starter — instalacja nie wymaga tokenu GitHub:
 
 ```gradle
-implementation("com.github.karlos1998.simply-connect-jvm:simply-connect-spring-boot-starter:v0.1.0")
+implementation("com.github.karlos1998.simply-connect-jvm:simply-connect-spring-boot-starter:v0.2.0")
 ```
 
 Sam klient Java, bez Spring Boot, jest dostępny jako moduł `simply-connect-java` pod tym samym numerem wersji.
